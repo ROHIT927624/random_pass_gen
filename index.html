@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Generator by Kamal Sir</title>
+    <style>
+        * {
+            font-size: 30px;
+            text-align: center;
+        }
+        body {
+            background-color: rgb(95, 140, 217);
+        }
+        input[type=checkbox] {
+            width: 4%;
+            height: 0.8em;
+        }
+        input[type=number] {
+            font-size: 30px;
+        }
+        #len {
+            width: 400px;
+            border-radius: 10px;
+        }
+        #gen {
+            border-radius: 30px;
+            font-weight: 400;
+            background-color: aqua;
+            color: rgb(3, 3, 37);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Password Generator</h1>
+
+    <form onsubmit="show(event)">
+        <input type="number" id="len" placeholder="Enter Password Length" min="6" max="12" />
+        <br/><br/>
+        <input type="checkbox" id="uc" /> Uppercase
+        <input type="checkbox" id="di" /> Digits
+        <input type="checkbox" id="sp" /> Special Characters
+        <br/><br/>
+        <input type="submit" value="Generate Password" id="gen" />
+    </form>
+
+    <h2 id="msg"></h2>
+
+    <script>
+        function show(event) {
+            event.preventDefault();
+
+            let len = document.getElementById("len");
+            let uc = document.getElementById("uc").checked;
+            let di = document.getElementById("di").checked;
+            let sp = document.getElementById("sp").checked;
+            let msg = document.getElementById("msg");
+
+            if (len.value === "") {
+                alert("Length cannot be empty");
+                msg.innerHTML = "";
+                len.focus();
+                return;
+            }
+
+            let le = parseInt(len.value);
+            if (le < 6 || le > 12) {
+                alert("Password length should be minimum 6 and maximum 12");
+                len.value = "";
+                return;
+            }
+
+            let lower = "abcdefghijklmnopqrstuvwxyz";
+            let upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            let digits = "0123456789";
+            let special = "!@#$%^&*()";
+            let all = lower;
+            let passwordChars = [];
+
+            // Always include at least one lowercase
+            passwordChars.push(lower[Math.floor(Math.random() * lower.length)]);
+
+            if (uc) {
+                passwordChars.push(upper[Math.floor(Math.random() * upper.length)]);
+                all += upper;
+            }
+            if (di) {
+                passwordChars.push(digits[Math.floor(Math.random() * digits.length)]);
+                all += digits;
+            }
+            if (sp) {
+                passwordChars.push(special[Math.floor(Math.random() * special.length)]);
+                all += special;
+            }
+
+            // Fill remaining characters
+            while (passwordChars.length < le) {
+                passwordChars.push(all[Math.floor(Math.random() * all.length)]);
+            }
+
+            // Shuffle to avoid predictable character positions
+            for (let i = passwordChars.length - 1; i > 0; i--) {
+                let j = Math.floor(Math.random() * (i + 1));
+                [passwordChars[i], passwordChars[j]] = [passwordChars[j], passwordChars[i]];
+            }
+
+            let finalPassword = passwordChars.join('');
+            msg.innerHTML = finalPassword;
+        }
+    </script>
+</body>
+</html>
